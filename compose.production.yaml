@@ -1,0 +1,28 @@
+name: auth-react-production
+
+services:
+  auth-react:
+    build:
+      context: .
+      target: production
+    init: true
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    environment:
+      AUTH_MODE: "api"
+      API_BASE_URL: "${API_BASE_URL:-/api}"
+      ENABLE_DEVTOOLS_DETERRENT: "${ENABLE_DEVTOOLS_DETERRENT:-false}"
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - KILL
+      - SETGID
+      - SETUID
+    restart: unless-stopped
+    stop_grace_period: 10s

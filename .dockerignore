@@ -1,0 +1,14 @@
+.git
+.github
+.idea
+.vscode
+node_modules
+build
+coverage
+*.log
+.env
+.env.*
+!.env.example
+!.env.docker.example
+*.zip
+.DS_Store
